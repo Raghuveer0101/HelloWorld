@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Hello World — Single File</title>
+  <style>
+    /* Simple, modern styling */
+    :root{
+      --bg:#0f1724;
+      --card:#0b1220;
+      --accent:#3b82f6;
+      --muted:#94a3b8;
+      --glass: rgba(255,255,255,0.03);
+      --radius:12px;
+      font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    html,body{height:100%;}
+    body{
+      margin:0;
+      background: linear-gradient(180deg,var(--bg) 0%, #071026 100%);
+      color:#e6eef8;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:24px;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+    .card{
+      width:100%;
+      max-width:760px;
+      background:linear-gradient(180deg,var(--card), rgba(11,18,32,0.85));
+      border-radius:var(--radius);
+      box-shadow: 0 10px 30px rgba(2,6,23,0.6);
+      padding:28px;
+      backdrop-filter: blur(6px) saturate(1.1);
+    }
+    h1{
+      margin:0 0 8px 0;
+      font-size: clamp(20px, 2.8vw, 32px);
+      letter-spacing: -0.02em;
+    }
+    p.lead{
+      margin:0 0 18px 0;
+      color:var(--muted);
+    }
+    .hello-box{
+      margin-top:16px;
+      padding:18px;
+      border-radius:10px;
+      background:var(--glass);
+      display:flex;
+      align-items:center;
+      gap:16px;
+      flex-wrap:wrap;
+    }
+    .hello-text{
+      font-weight:700;
+      font-size: clamp(20px, 4vw, 48px);
+      color:linear-gradient(90deg,var(--accent),#67e8f9);
+    }
+    .controls{margin-left:auto; display:flex; gap:8px;}
+    button{
+      appearance:none;
+      border:0;
+      padding:10px 14px;
+      border-radius:8px;
+      font-weight:600;
+      cursor:pointer;
+      background:#0f1724;
+      color:#e6eef8;
+      box-shadow: 0 4px 10px rgba(3,7,18,0.6);
+    }
+    button.primary{background:var(--accent); color:#07203a}
+    footer{margin-top:18px; color:var(--muted); font-size:13px}
+    pre{
+      background:#071428;
+      padding:12px;
+      border-radius:8px;
+      overflow:auto;
+      font-size:13px;
+      color:#e6eef8;
+    }
+    @media (max-width:520px){
+      .controls{width:100%; margin-top:8px}
+      .controls button{flex:1}
+      .hello-box{flex-direction:column; align-items:flex-start}
+    }
+  </style>
+</head>
+<body>
+  <main class="card" role="main">
+    <header>
+      <h1>Hello World — Your First Single-file Webpage</h1>
+      <p class="lead">This single HTML file includes HTML, CSS and JavaScript. It's a minimal, friendly starter you can open in any browser.</p>
+    </header>
+
+    <section class="hello-box" aria-live="polite">
+      <div>
+        <div id="greeting" class="hello-text">Hello, world! 🌍</div>
+        <div id="sub" style="color:var(--muted); font-size:14px; margin-top:6px">Opened at: <span id="time">—</span></div>
+      </div>
+
+      <div class="controls" role="group" aria-label="Example controls">
+        <button id="changeText">Change text</button>
+        <button id="showAlert" class="primary">Show alert</button>
+      </div>
+    </section>
+
+    <footer>
+      <div>Tip: open your browser console (F12) to see a friendly message from the JavaScript code.</div>
+    </footer>
+
+    <hr style="margin:18px 0; opacity:0.06" />
+
+    <section>
+      <h2 style="font-size:15px; margin:0 0 8px 0">Small code demo (already running)</h2>
+      <pre id="code-block">// JavaScript runs below — try the buttons above.</pre>
+    </section>
+  </main>
+
+  <script>
+    // This is JavaScript (not Java). It runs in the browser when the page loads.
+    (function(){
+      const greeting = document.getElementById('greeting');
+      const timeEl = document.getElementById('time');
+      const codeBlock = document.getElementById('code-block');
+
+      function updateTime(){
+        const now = new Date();
+        // show a readable ISO + local time
+        timeEl.textContent = now.toLocaleString();
+      }
+
+      function randomGreeting(){
+        const options = [
+          'Hello, world! 🌍',
+          'Hi there! 👋',
+          '¡Hola, mundo! 🇪🇸',
+          'Bonjour, monde! 🇫🇷',
+          'こんにちは世界 🌸',
+          'Olá, mundo! 🇧🇷'
+        ];
+        return options[Math.floor(Math.random()*options.length)];
+      }
+
+      document.getElementById('changeText').addEventListener('click', ()=>{
+        greeting.textContent = randomGreeting();
+        console.log('Greeting changed to:', greeting.textContent);
+      });
+
+      document.getElementById('showAlert').addEventListener('click', ()=>{
+        alert(greeting.textContent + '\n\nThis is your first interactive web page!');
+      });
+
+      // Initial setup
+      updateTime();
+      setInterval(updateTime, 1000 * 60); // update every minute
+
+      // Put the demo JS into the code block for visibility
+      codeBlock.textContent = `// Example JS\nconsole.log('Welcome — your first Hello World page loaded');\n` +
+                             `console.log('Try clicking the Change text and Show alert buttons');`;
+
+      console.log('✅ Hello World page loaded — open this file in a browser.');
+    })();
+  </script>
+</body>
+</html>
